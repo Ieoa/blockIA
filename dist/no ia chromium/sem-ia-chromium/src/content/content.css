@@ -1,0 +1,29 @@
+.sem-ia-hidden {
+  display: none !important;
+}
+
+#sem-ia-notice {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: 1px solid #c9d3d0;
+  border-radius: 12px;
+  background: #f8fffc;
+  color: #16342b;
+  box-shadow: 0 8px 24px #001a1226;
+  font: 600 13px/1.35 system-ui, sans-serif;
+}
+
+#sem-ia-notice button {
+  all: initial;
+  margin-left: 8px;
+  color: #08664c;
+  cursor: pointer;
+  font: 700 13px/1.35 system-ui, sans-serif;
+  text-decoration: underline;
+}

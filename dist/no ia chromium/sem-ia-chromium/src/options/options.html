@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Configurações — Sem IA</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body>
+  <main>
+    <h1>Configurações</h1>
+    <p class="subtitle">A extensão não coleta nem transmite dados.</p>
+    <section class="card">
+      <label class="row"><span class="copy"><strong>Modo rigoroso</strong><small>Detecta mais interfaces, com maior risco de falso positivo</small></span><input id="strictMode" type="checkbox"></label>
+    </section>
+    <section class="card">
+      <h2>Sites permitidos</h2>
+      <form id="allowForm"><input id="allowInput" type="text" inputmode="url" placeholder="exemplo.com"><div class="actions"><button type="submit">Adicionar exceção</button></div></form>
+      <ul id="allowlist"></ul>
+    </section>
+    <section class="card">
+      <h2>Sites extras para bloquear</h2>
+      <form id="blockForm"><input id="blockInput" type="text" inputmode="url" placeholder="site-de-ia.com"><div class="actions"><button type="submit">Adicionar bloqueio</button></div></form>
+      <ul id="customDomains"></ul>
+    </section>
+    <p id="status" class="status" aria-live="polite"></p>
+  </main>
+  <script src="../shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

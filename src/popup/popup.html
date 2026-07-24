@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sem IA</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body>
+  <main>
+    <h1>Sem IA</h1>
+    <p class="subtitle">Bloqueio local e privado.</p>
+    <section class="card">
+      <label class="row"><span class="copy"><strong>Proteção ativa</strong><small>Liga ou desliga tudo</small></span><input id="enabled" type="checkbox"></label>
+      <label class="row"><span class="copy"><strong>Bloquear sites de IA</strong><small>Impede abrir serviços conhecidos</small></span><input id="blockSites" type="checkbox"></label>
+      <label class="row"><span class="copy"><strong>Ocultar interfaces</strong><small>Remove assistentes e botões de IA</small></span><input id="hideInterfaces" type="checkbox"></label>
+    </section>
+    <button id="allowSite" class="secondary" type="button">Permitir site atual</button>
+    <p id="status" class="status" aria-live="polite"></p>
+    <a class="button" href="../options/options.html" target="_blank">Configurações</a>
+  </main>
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
