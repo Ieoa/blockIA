@@ -30,12 +30,15 @@ def generate_rules(domains: list[str]) -> list[dict]:
         domain, separator, path = value.partition("/")
         if not DOMAIN_RE.fullmatch(value):
             raise ValueError(f"Domínio inválido: {value}")
-        url_filter = f"|https://{domain}/{path}" if separator else f"||{domain}^"
+        url_filter = f"||{domain}/{path}" if separator else f"||{domain}^"
         rules.append({
             "id": index,
             "priority": 10,
             "action": {"type": "block"},
-            "condition": {"urlFilter": url_filter, "resourceTypes": ["main_frame"]},
+            "condition": {
+                "urlFilter": url_filter,
+                "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "websocket"],
+            },
         })
     return rules
 

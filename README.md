@@ -6,6 +6,9 @@ Extensão WebExtension que bloqueia sites conhecidos de inteligência artificial
 
 - bloqueio local de serviços conhecidos por regras nativas do navegador;
 - detecção de interfaces em português e inglês, inclusive conteúdo inserido depois do carregamento;
+- remoção da Visão Geral criada por IA e do atalho Modo IA na pesquisa Google;
+- remoção do Copilot embutido, dos atalhos e da pesquisa Copilot no Bing;
+- bloqueio de páginas e frames web do Copilot usados por painéis laterais;
 - modo rigoroso opcional;
 - lista de sites permitidos e lista pessoal de bloqueios;
 - interface adaptada a telas pequenas;
@@ -52,6 +55,7 @@ Edite `config/ai-domains.json` e execute novamente `python tools/build.py`. Use 
 - o modo rigoroso pode ocultar elementos legítimos, por isso fica desligado por padrão;
 - páginas internas do navegador e algumas lojas de extensões não permitem scripts de extensão;
 - Safari/iPhone requer conversão e assinatura com Xcode e uma conta Apple Developer.
+- extensões não controlam diretamente a interface interna da barra lateral do Edge; o bloqueio do Copilot nesse painel funciona quando ele é carregado por uma página ou frame web reconhecido, mas a Microsoft pode servir versões internas que ignoram extensões.
 
 ## Privacidade
 
