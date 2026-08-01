@@ -8,7 +8,10 @@
     "condition": {
       "urlFilter": "||chatgpt.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -21,7 +24,10 @@
     "condition": {
       "urlFilter": "||claude.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -34,7 +40,10 @@
     "condition": {
       "urlFilter": "||gemini.google.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -47,7 +56,10 @@
     "condition": {
       "urlFilter": "||copilot.microsoft.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -58,9 +70,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||perplexity.ai^",
+      "urlFilter": "||bing.com/copilotsearch",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -71,9 +86,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||poe.com^",
+      "urlFilter": "||bing.com/chat",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -84,9 +102,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||character.ai^",
+      "urlFilter": "||edgeservices.bing.com/edgesvc/chat",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -97,9 +118,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||grok.com^",
+      "urlFilter": "||perplexity.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -110,9 +134,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||deepseek.com^",
+      "urlFilter": "||poe.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -123,9 +150,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||mistral.ai^",
+      "urlFilter": "||character.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -136,9 +166,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||meta.ai^",
+      "urlFilter": "||grok.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -149,9 +182,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||you.com^",
+      "urlFilter": "||deepseek.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -162,9 +198,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||phind.com^",
+      "urlFilter": "||mistral.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -175,9 +214,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "|https://huggingface.co/chat",
+      "urlFilter": "||meta.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -188,9 +230,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||chat.qwen.ai^",
+      "urlFilter": "||you.com^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   },
@@ -201,9 +246,60 @@
       "type": "block"
     },
     "condition": {
+      "urlFilter": "||phind.com^",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 10,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||huggingface.co/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 10,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||chat.qwen.ai^",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 10,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
       "urlFilter": "||chat.z.ai^",
       "resourceTypes": [
-        "main_frame"
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket"
       ]
     }
   }

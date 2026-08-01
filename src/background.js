@@ -3,6 +3,7 @@ if (typeof importScripts === "function") importScripts("shared.js");
 const { api, defaults, normalizeDomain } = SemIA;
 const CUSTOM_RULE_START = 10000;
 const ALLOW_RULE_START = 20000;
+const ALLOW_INITIATOR_RULE_START = 30000;
 
 async function syncRules() {
   const settings = { ...defaults, ...(await api.storage.local.get(defaults)) };
@@ -23,16 +24,33 @@ async function syncRules() {
         id: CUSTOM_RULE_START + index,
         priority: 10,
         action: { type: "block" },
-        condition: { urlFilter: `||${domain}^`, resourceTypes: ["main_frame"] }
+        condition: {
+          urlFilter: `||${domain}^`,
+          resourceTypes: ["main_frame", "sub_frame", "xmlhttprequest", "websocket"]
+        }
       }));
 
     [...new Set(settings.allowlist.map(normalizeDomain).filter(Boolean))]
-      .forEach((domain, index) => addRules.push({
-        id: ALLOW_RULE_START + index,
-        priority: 100,
-        action: { type: "allow" },
-        condition: { urlFilter: `||${domain}^`, resourceTypes: ["main_frame"] }
-      }));
+      .forEach((domain, index) => {
+        addRules.push({
+          id: ALLOW_RULE_START + index,
+          priority: 100,
+          action: { type: "allow" },
+          condition: {
+            urlFilter: `||${domain}^`,
+            resourceTypes: ["main_frame", "sub_frame", "xmlhttprequest", "websocket"]
+          }
+        });
+        addRules.push({
+          id: ALLOW_INITIATOR_RULE_START + index,
+          priority: 100,
+          action: { type: "allow" },
+          condition: {
+            initiatorDomains: [domain],
+            resourceTypes: ["sub_frame", "xmlhttprequest", "websocket"]
+          }
+        });
+      });
   }
 
   await api.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });

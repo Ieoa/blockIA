@@ -14,6 +14,13 @@
   let observer = null;
   let noticeTimer = null;
 
+  function hideElement(element) {
+    if (!element || element.hasAttribute(MARKER)) return false;
+    element.classList.add(HIDDEN_CLASS);
+    element.setAttribute(MARKER, "true");
+    return true;
+  }
+
   function hostAllowed() {
     const host = location.hostname.replace(/^www\./, "");
     return settings.allowlist.some((item) => host === item || host.endsWith(`.${item}`));
@@ -28,6 +35,57 @@
     if (!settings.strictMode) return 0;
     const hasChatShape = element.matches("[role='dialog'], [class*='chat' i], [id*='chat' i]");
     return broadTerms.test(label) && hasChatShape ? 2 : 0;
+  }
+
+  function scanGoogle(root) {
+    const scope = root.nodeType === Node.ELEMENT_NODE ? root : document;
+    let count = 0;
+    const elements = [scope, ...(scope.querySelectorAll?.("[role='heading'], a[href*='udm=50']") || [])];
+
+    for (const element of elements) {
+      if (!(element instanceof Element)) continue;
+      const text = (element.textContent || "").trim();
+      if (element.matches("[role='heading']") && /^(visão geral criada por ia|ai overview)$/i.test(text)) {
+        const container = element.closest("[data-mg-cp]") || element.closest("[data-lhcontainer]") || element.parentElement;
+        if (hideElement(container)) count += 1;
+      }
+      if (element.matches("a[href*='udm=50']") && /^(modo ia|ai mode)$/i.test(text)) {
+        if (hideElement(element.closest("li") || element)) count += 1;
+      }
+    }
+    return count;
+  }
+
+  function scanBing(root) {
+    const scope = root.nodeType === Node.ELEMENT_NODE ? root : document;
+    let count = 0;
+    const selector = [
+      "#b-scopeListItem-copilotsearch", "#b_copilot_search_container", "#b_copilot_search",
+      ".b_copilot_search", ".b_inlineChatInitWrapper", "a[href^='/copilotsearch']",
+      "a[href^='/chat']"
+    ].join(",");
+    const elements = [scope, ...(scope.querySelectorAll?.(selector) || [])];
+
+    for (const element of elements) {
+      if (!(element instanceof Element)) continue;
+      if (element.matches(selector) && hideElement(element.closest("#b_copilot_search_container") || element)) count += 1;
+    }
+
+    const links = [];
+    if (scope instanceof Element && scope.matches("a")) links.push(scope);
+    links.push(...(scope.querySelectorAll?.("a") || []));
+    for (const link of links) {
+      if (/^copilot$/i.test((link.textContent || "").trim())) {
+        if (hideElement(link.closest("li") || link)) count += 1;
+      }
+    }
+    return count;
+  }
+
+  function scanSiteSpecific(root) {
+    if (/(^|\.)google\.(com|[a-z]{2,3})(\.[a-z]{2})?$/i.test(location.hostname)) return scanGoogle(root);
+    if (/(^|\.)bing\.com$/i.test(location.hostname)) return scanBing(root);
+    return 0;
   }
 
   function showNotice(count) {
@@ -57,13 +115,11 @@
     const candidates = [];
     if (root.nodeType === Node.ELEMENT_NODE && root.matches?.(candidateSelector)) candidates.push(root);
     candidates.push(...(root.querySelectorAll?.(candidateSelector) || []));
-    let count = 0;
+    let count = scanSiteSpecific(root);
     for (const element of candidates) {
       if (element.hasAttribute(MARKER) || element.closest(`#sem-ia-notice, [${MARKER}]`)) continue;
       if (evidence(element) >= 2) {
-        element.classList.add(HIDDEN_CLASS);
-        element.setAttribute(MARKER, "true");
-        count += 1;
+        if (hideElement(element)) count += 1;
       }
     }
     showNotice(count);
