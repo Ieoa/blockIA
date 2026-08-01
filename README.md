@@ -1,62 +1,62 @@
 # Sem IA
 
-Extensão WebExtension que bloqueia sites conhecidos de inteligência artificial e oculta assistentes, chatbots e botões de geração por IA em outras páginas.
+A WebExtension that blocks known artificial intelligence websites and hides AI assistants, chatbots, and AI generation buttons on other pages.
 
-## O que já funciona
+## Features
 
-- bloqueio local de serviços conhecidos por regras nativas do navegador;
-- detecção de interfaces em português e inglês, inclusive conteúdo inserido depois do carregamento;
-- remoção da Visão Geral criada por IA e do atalho Modo IA na pesquisa Google;
-- remoção do Copilot embutido, dos atalhos e da pesquisa Copilot no Bing;
-- bloqueio de páginas e frames web do Copilot usados por painéis laterais;
-- modo rigoroso opcional;
-- lista de sites permitidos e lista pessoal de bloqueios;
-- interface adaptada a telas pequenas;
-- nenhum servidor, telemetria ou envio do conteúdo visitado.
+- local blocking of known AI services using native browser rules;
+- interface detection in Portuguese and English, including content added after the page loads;
+- removal of AI Overviews and the AI Mode shortcut from Google Search;
+- removal of embedded Copilot results, shortcuts, and Copilot Search from Bing;
+- blocking of Copilot pages and web frames used by sidebars;
+- optional strict detection mode;
+- allowlist and custom blocklist support;
+- responsive interface for small screens;
+- no servers, telemetry, or transmission of visited page content.
 
-## Gerar os pacotes com Python
+## Build the packages with Python
 
-Requer apenas Python 3.10 ou superior, sem bibliotecas externas.
+Only Python 3.10 or later is required. There are no external dependencies.
 
 ```powershell
 python tools/build.py --check
 python tools/build.py
 ```
 
-Os arquivos finais serão criados em `dist/sem-ia-chromium.zip` e `dist/sem-ia-firefox.zip`.
+The resulting packages are created at `dist/sem-ia-chromium.zip` and `dist/sem-ia-firefox.zip`.
 
-## Instalação para desenvolvimento
+## Development installation
 
-### Chrome, Edge, Brave e outros Chromium no computador
+### Chrome, Edge, Brave, and other Chromium browsers on desktop
 
-1. Execute `python tools/build.py`.
-2. Descompacte `dist/sem-ia-chromium.zip`.
-3. Abra a página de extensões do navegador, ative o modo de desenvolvedor e escolha **Carregar sem compactação**.
+1. Run `python tools/build.py`.
+2. Extract `dist/sem-ia-chromium.zip`.
+3. Open the browser's extensions page, enable developer mode, and choose **Load unpacked**.
 
-Chrome e Edge para Android não permitem instalar extensões comuns. Alguns navegadores Android baseados em Chromium aceitam extensões, mas a compatibilidade depende do fabricante.
+Chrome and Edge for Android do not support installing standard browser extensions. Some Chromium-based Android browsers support extensions, but compatibility depends on the browser vendor.
 
-### Firefox no computador
+### Firefox on desktop
 
-1. Execute `python tools/build.py`.
-2. Abra `about:debugging#/runtime/this-firefox`.
-3. Escolha **Carregar extensão temporária** e selecione `dist/sem-ia-firefox.zip`.
+1. Run `python tools/build.py`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and select `dist/sem-ia-firefox.zip`.
 
-### Firefox para Android
+### Firefox for Android
 
-O pacote inclui a declaração `gecko_android`, mas a instalação permanente em celular exige publicação e assinatura no Firefox Add-ons (AMO). Para testes avançados, use Firefox Nightly/Beta e as ferramentas de depuração Android da Mozilla.
+The package includes the `gecko_android` declaration, but permanent mobile installation requires publishing and signing through Firefox Add-ons (AMO). For advanced testing, use Firefox Nightly or Beta with Mozilla's Android debugging tools.
 
-## Personalizar os sites bloqueados
+## Customize blocked websites
 
-Edite `config/ai-domains.json` e execute novamente `python tools/build.py`. Use um domínio (`exemplo.com`) ou um caminho específico (`exemplo.com/chat`).
+Edit `config/ai-domains.json` and run `python tools/build.py` again. Add either a domain (`example.com`) or a specific path (`example.com/chat`).
 
-## Limitações
+## Limitations
 
-- a detecção visual usa evidências no HTML; sites podem mudar e exigir novos padrões;
-- o modo rigoroso pode ocultar elementos legítimos, por isso fica desligado por padrão;
-- páginas internas do navegador e algumas lojas de extensões não permitem scripts de extensão;
-- Safari/iPhone requer conversão e assinatura com Xcode e uma conta Apple Developer.
-- extensões não controlam diretamente a interface interna da barra lateral do Edge; o bloqueio do Copilot nesse painel funciona quando ele é carregado por uma página ou frame web reconhecido, mas a Microsoft pode servir versões internas que ignoram extensões.
+- interface detection relies on evidence found in the page HTML; websites may change and require new detection patterns;
+- strict mode may hide legitimate elements, so it is disabled by default;
+- extensions cannot run scripts on internal browser pages or certain extension stores;
+- Safari and iPhone support requires conversion and signing with Xcode and an Apple Developer account;
+- extensions cannot directly control Edge's internal sidebar interface. Copilot is blocked when the sidebar loads a recognized web page, frame, or network endpoint, but Microsoft may provide internal versions that bypass extensions.
 
-## Privacidade
+## Privacy
 
-As configurações ficam em `storage.local`. A extensão não possui código remoto, analytics ou chamadas de rede próprias.
+Settings are stored in `storage.local`. The extension contains no remote code, analytics, or network requests of its own.
